@@ -114,7 +114,7 @@ See [`GeoMo-Net_Model/README.md`](GeoMo-Net_Model/README.md) for mesh preparatio
   <img src="source/Net_Archi.svg" width="100%">
 </p>
 
-Overall network architecture of GeoMo-Net. ED: end-diastole, GCN: graph convolutional network, FC: fully connected, Q/K/V: query/key/value in the attention module (Vaswani et al., 2017). \(G_{\mathrm{uv}}\) is broadcast along the temporal dimension before network input. B: batch size, N: number of LV endocardial nodes, l: mesh edge length, GT: ground truth.
+Overall network architecture of GeoMo-Net. ED: end-diastole, GCN: graph convolutional network, FC: fully connected, Q/K/V: query/key/value in the attention module (Vaswani et al., 2017). G<sub>uv</sub> is broadcast along the temporal dimension before network input. B: batch size, N: number of LV endocardial nodes, l: mesh edge length, GT: ground truth.
 
 ## Installation and Usage
 
