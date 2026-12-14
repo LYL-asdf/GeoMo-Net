@@ -189,7 +189,9 @@ The clinical MRI data and corresponding annotations used in this study are not i
 
 ## Citation
 
-If you use GeoMo-Net in your research, please cite the paper:
+Thank you for your interest in GeoMo-Net! 
+
+We appreciate your attention to our work and hope that this repository will be useful to you. If you use any part of this repository in your research, please cite:
 
 ```bibtex
 @article{preprint/arXiv/lyu2026,
