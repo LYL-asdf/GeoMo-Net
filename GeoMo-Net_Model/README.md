@@ -19,8 +19,7 @@ python run_demo.py
 This command generates and preprocesses 12 synthetic cases for the combined
 training and validation pool and two independent synthetic test cases. It runs
 all 12 training folds with batch size 8, the default 200-epoch limit and early
-stopping, then evaluates all folds on the two test cases. Each training fold has
-11 cases, so it processes one full batch of eight and a final batch of three.
+stopping, then evaluates all folds on the two test cases. 
 The run writes its files to a new `demo/run-*/` directory and prints the exact
 path. The cross-fold report is `test_results/fold_summary.json` inside it.
 
@@ -49,8 +48,7 @@ three processed datasets are in place, run `python train.py` and
 
 Give `preprocess.py` a directory containing one subdirectory per case. Each case
 folder must contain an anatomy mesh named `*_anatomy.vtk` and 25 consecutive
-three-digit frame files such as `case_000.vtk` through `case_024.vtk`. The
-legacy anatomy filename `*_3dscar_gd.vtk` is also accepted. Use legacy triangular
+three-digit frame files such as `case_000.vtk` through `case_024.vtk`. Use legacy triangular
 VTK PolyData with identical vertex correspondence and triangle connectivity
 across the anatomy mesh and all frames.
 
@@ -91,9 +89,8 @@ this is the anatomy mesh order after filtering to the endocardium.
 
 Supply the processed training and validation files with `--train` and `--val`.
 Training concatenates them in that order and runs shuffled 12-fold
-cross-validation with seed 42. Set `--folds` to use another fold count. The
-default batch size is 8. Use `--batch-size 1` for varying topologies. Larger
-batches require identical tensor shapes and edge ordering within each batch.
+cross-validation. Set `--folds` to use another fold count. The
+default batch size is 8.
 Each fold saves `best_loss.pth` and `best_dice.pth` in its own directory, for
 example `fold_01/`.
 
