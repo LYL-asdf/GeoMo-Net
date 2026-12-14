@@ -20,7 +20,7 @@ The 4D biventricular mesh is reconstructed using the publicly available **[BIV-M
 
 The framework consists of four stages:
 
-1. **4D biventricular mesh reconstruction:** Multi-view cine MRI is processed using the open-source [BIV-ME pipeline](<https://github.com/UOA-Heart-Mechanics-Research/biv-me>) to obtain topology-consistent biventricular mesh sequences across the cardiac cycle.
+1. **4D biventricular mesh reconstruction:** Multi-view cine MRI is processed using the open-source BIV-ME pipeline to obtain topology-consistent biventricular mesh sequences across the cardiac cycle.
 2. **Cine-LGE registration:** LGE anatomy is registered to the cine-derived cardiac geometry. LGE scar points are transferred into cine space to provide spatially aligned scar information.
 3. **Pseudo-3D scar reconstruction:** Layered LGE scar points are reconstructed into a pseudo-3D scar reference and mapped onto the LV endocardial surface to generate node-wise supervision labels.
 4. **GeoMo-Net prediction:** Geometry-aware and motion-aware representations are fused and modeled spatiotemporally to predict node-level infarct probabilities, with additional AHA-17 regional supervision.
@@ -176,15 +176,11 @@ The 4D biventricular mesh reconstruction uses the external [BIV-ME pipeline](htt
 If you use GeoMo-Net in your research, please cite the paper:
 
 ```bibtex
-@article{lyu2026geomo,
-  title   = {Personalized 3D Myocardial Infarct Geometry Reconstruction from Cine MRI for Cardiac Digital Twins},
-  author  = {Lyu, Yilin and Chan, Mark YY and Sia, Ching-Hui and Li, Lei},
-  journal = {Medical Image Analysis},
-  year    = {2026},
-  note    = {Accepted for publication},
-  eprint  = {2606.01808},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.CV}
+@article{preprint/arXiv/lyu2026,
+  title={Personalized {3D} Myocardial Infarct Geometry Reconstruction from Cine {MRI} for Cardiac Digital Twins},
+  author={Lyu, Yilin and Chan, Mark Y. Y. and Sia, Ching-Hui and Li, Lei},
+  journal={arXiv preprint arXiv:2606.01808},
+  year={2026}
 }
 ```
 
