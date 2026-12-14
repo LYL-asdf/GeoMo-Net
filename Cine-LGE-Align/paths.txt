@@ -1,0 +1,4 @@
+[paths]
+data_root = data
+output_root = outputs
+demo_root = demo

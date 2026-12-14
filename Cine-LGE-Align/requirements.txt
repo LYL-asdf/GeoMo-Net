@@ -1,0 +1,8 @@
+numpy
+scipy
+SimpleITK
+pyvista
+vtk
+scikit-image
+torch
+opencv-python
