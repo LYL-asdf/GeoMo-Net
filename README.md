@@ -86,6 +86,12 @@ This module prepares a fixed-topology cine mesh for registration, aligns the cin
 
 See [`Cine-LGE-Align/README.md`](Cine-LGE-Align/README.md) for input requirements, configuration, outputs, and usage.
 
+<p align="center">
+  <img src="source/Registration.svg" width="100%">
+</p>
+
+Overviewofcine-to-LGEregistrationandscarmappingpipeline.
+
 ### 2. Pseudo-3D Scar Reconstruction
 
 This module reconstructs a pseudo-3D scar volume from layered LGE points in cine space and generates scar labels on the LV endocardial surface. The procedure includes slice-wise reconstruction, inter-slice interpolation, spatial regularization, and surface projection.
