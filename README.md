@@ -87,7 +87,7 @@ This module prepares a fixed-topology cine mesh for registration, aligns the cin
 See [`Cine-LGE-Align/README.md`](Cine-LGE-Align/README.md) for input requirements, configuration, outputs, and usage.
 
 <p align="center">
-  <img src="source/Registration.svg" width="100%">
+  <img src="source/Registration.svg" width="70%">
 </p>
 
 Overviewofcine-to-LGEregistrationandscarmappingpipeline.
@@ -98,16 +98,23 @@ This module reconstructs a pseudo-3D scar volume from layered LGE points in cine
 
 See [`Pseudo_3D_Scar_Reconstruction/README.md`](Pseudo_3D_Scar_Reconstruction/README.md) for input formats, required point-cloud attributes, configuration, and usage.
 
+<p align="center">
+  <img src="source/Scar_Mapping.svg" width="70%">
+</p>
+
+Overview of the pseudo-3D scar reconstruction and endocardial mapping pipeline. Registered LGE-derived scar points were reconstructed into continuous slice-wise scar regions, followed by inter-slice interpolation and volumetric regularization to obtain a pseudo-3D scar representation in cine space. The reconstructed scar volume was then projected onto the LV endocardial surface using a normal-guided search strategy to generate topology-consistent node-wise scar labels. Colors in (a), (b), and (f) indicate scar regions originating from different LGE short-axis slices.
+
 ### 3. GeoMo-Net Model
 
 GeoMo-Net uses a dual-branch graph-based architecture to learn complementary cardiac geometry and motion representations. The geometry branch encodes spatial coordinates and anatomical location, while the motion branch captures myocardial deformation throughout the cardiac cycle. The fused representation is processed by temporal Mamba blocks and an AHA-guided prediction module.
 
-The model provides two outputs:
-
-- Node-wise scar probabilities on the LV endocardial surface.
-- Scar-burden estimates for the 17 AHA segments.
-
 See [`GeoMo-Net_Model/README.md`](GeoMo-Net_Model/README.md) for mesh preparation, feature definitions, training, evaluation, and inference.
+
+<p align="center">
+  <img src="source/Net_Archi.svg" width="100%">
+</p>
+
+Overall network architecture of GeoMo-Net. ED: end-diastole, GCN: graph convolutional network, FC: fully connected, Q/K/V: query/key/value in the attention module (Vaswani et al., 2017). \(G_{\mathrm{uv}}\) is broadcast along the temporal dimension before network input. B: batch size, N: number of LV endocardial nodes, l: mesh edge length, GT: ground truth.
 
 ## Installation and Usage
 
