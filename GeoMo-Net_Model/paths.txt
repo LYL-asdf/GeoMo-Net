@@ -1,0 +1,47 @@
+# Geomo-net path configuration
+#
+# Paths in [paths] are relative to the folder containing this file.
+# Command-line paths override these defaults and are resolved from your
+# current working directory. Use relative paths here when sharing the project.
+#
+# The demo generates all of its own input files. The standalone preprocess,
+# train, and test commands use the paths below for your own data.
+
+[paths]
+# Parent directory for demo runs. Each run gets its own run-* subdirectory.
+demo_output = demo
+# Parent directory where the standalone synthetic generator writes a case.
+synthetic_output = data/raw/train
+# Default raw case directory and processed file for python preprocess.py.
+# Each raw input directory contains one subdirectory per case.
+# Inside each case directory the input convention is *_anatomy.vtk
+# (or legacy *_3dscar_gd.vtk) plus 25 numbered *_NNN.vtk frames.
+preprocess_input = data/raw/train
+preprocess_output = data/processed/train.pth
+# python train.py combines these processed files before making the folds.
+train_input = data/processed/train.pth
+val_input = data/processed/val.pth
+train_output = runs/models
+# python test.py uses the held-out file and loads fold models from this directory.
+test_input = data/processed/test.pth
+test_models = runs/models
+test_output = runs/test_results
+
+# These directories and file names are relative to their parent output folder.
+[layout]
+# Inside each demo run: raw/{train,val,test}/<case>/<mesh>.vtk.
+demo_run_prefix = run-
+demo_raw = raw
+demo_dataset = {split}.pth
+demo_models = models
+demo_test_results = test_results
+# Inside the training output and test output directories: fold_01, fold_02, ...
+fold_directory = fold_{fold:02d}
+# Checkpoints inside each training fold directory.
+best_dice = best_dice.pth
+best_loss = best_loss.pth
+# Per-fold output files. Metrics are written when labels are available.
+predictions = predictions.pth
+metrics = metrics.json
+# Cross-fold metrics in the test output directory.
+fold_summary = fold_summary.json
