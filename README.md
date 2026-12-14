@@ -1,37 +1,3 @@
-Official implementation of GeoMo-Net for contrast-free 3D myocardial infarct reconstruction from cine MRI. The source code will be released upon acceptance.
-
-## Overview
-
-GeoMo-Net is a contrast-free framework for reconstructing personalized 3D myocardial infarct geometry directly from multi-view cine MRI. It combines patient-specific cardiac geometry with myocardial motion on a topology-consistent 4D biventricular mesh and predicts infarct regions at the node level.
-
-## Framework
-
-<p align="center">
-  <img src="source/fig_framework_Video_3840px.gif" alt="GeoMo-Net animated framework" width="90%">
-  <br>
-  <em>(If the GIF fails to display, please refer to <a href="source/fig_framework_Video_3840px.gif"><code>source/fig_framework_Video_3840px.gif</code></a> directly.)</em>
-</p>
-
-GeoMo-Net first reconstructs a topology-consistent 4D biventricular mesh from multi-view cine MRI. Geometry-aware features characterize cardiac shape and anatomical location, while motion-aware features describe myocardial deformation throughout the cardiac cycle. The two representations are adaptively fused and modeled spatiotemporally for node-level infarct reconstruction.
-
-## Results
-
-<p align="center">
-  <img src="source/fig_bulleye.svg" width="100%">
-</p>
-
-Representative cases illustrate infarcts with different locations, scar burdens, and reconstruction accuracies. The reconstructed 3D scars are projected back to the cine MRI for image-space visualization, while bull's-eye maps compare segment-level scar burden with the LGE-derived ground truth.
-
-## Downstream Task: EP Simulation
-
-<p align="center">
-  <img src="source/fig_Vm_ECG_overlay.gif" alt="Vm_ECG animated framework" width="60%">
-</p>
-
-GeoMo-Net-predicted scars reproduce scar-induced changes in transmembrane potential propagation, including regional conduction delay and block. The corresponding simulated ECGs also recover lead-specific morphological changes observed with the LGE-derived scar models.
-
-
-
 # GeoMo-Net
 
 Official implementation of **GeoMo-Net**, a contrast-free framework for personalized 3D myocardial infarct reconstruction from cine MRI.
@@ -42,7 +8,7 @@ The paper has been accepted for publication in *Medical Image Analysis*. A prepr
 
 GeoMo-Net is a contrast-free framework for reconstructing personalized 3D myocardial infarct geometry directly from multi-view cine MRI. It combines patient-specific cardiac geometry with myocardial motion on a topology-consistent 4D biventricular mesh and predicts infarct regions at the node level.
 
-The 4D biventricular mesh is reconstructed using the publicly available **BIV-ME** pipeline (Dillon et al., 2025). Geometry-aware and motion-aware features are then extracted from the mesh sequence and jointly modeled to predict the infarct distribution on the left ventricular (LV) endocardial surface.
+The 4D biventricular mesh is reconstructed using the publicly available **[BIV-ME](<https://doi.org/10.1007/978-3-031-94562-5_34>)** pipeline (Dillon et al., 2025). Geometry-aware and motion-aware features are then extracted from the mesh sequence and jointly modeled to predict the infarct distribution on the left ventricular (LV) endocardial surface.
 
 ## Framework
 
@@ -54,7 +20,7 @@ The 4D biventricular mesh is reconstructed using the publicly available **BIV-ME
 
 The framework consists of four stages:
 
-1. **4D biventricular mesh reconstruction:** Multi-view cine MRI is processed using the open-source BIV-ME pipeline to obtain topology-consistent biventricular mesh sequences across the cardiac cycle.
+1. **4D biventricular mesh reconstruction:** Multi-view cine MRI is processed using the open-source [BIV-ME pipeline](<https://doi.org/10.1007/978-3-031-94562-5_34>) to obtain topology-consistent biventricular mesh sequences across the cardiac cycle.
 2. **Cine-LGE registration:** LGE anatomy is registered to the cine-derived cardiac geometry. LGE scar points are transferred into cine space to provide spatially aligned scar information.
 3. **Pseudo-3D scar reconstruction:** Layered LGE scar points are reconstructed into a pseudo-3D scar reference and mapped onto the LV endocardial surface to generate node-wise supervision labels.
 4. **GeoMo-Net prediction:** Geometry-aware and motion-aware representations are fused and modeled spatiotemporally to predict node-level infarct probabilities, with additional AHA-17 regional supervision.
@@ -183,29 +149,7 @@ The modules are provided as separate components; preparing real data and passing
 
 ## Results
 
-GeoMo-Net was evaluated on 225 paired cine and LGE MRI scans from 129 post-MI patients at the National University Hospital, Singapore. The internal evaluation used an independent patient-level hold-out test set. External evaluation was performed on 27 usable cases from the public CMR-MULTI dataset without additional fine-tuning.
-
-### Internal Evaluation
-
-| Metric | Performance |
-|:--|--:|
-| Dice | **0.681 ± 0.164** |
-| Generalized Dice | 0.721 ± 0.141 |
-| Sensitivity | 0.790 ± 0.191 |
-| Specificity | 0.836 ± 0.069 |
-| Precision | 0.622 ± 0.173 |
-| ASSD (mm) | 7.45 ± 3.12 |
-
-### External Evaluation on CMR-MULTI
-
-| Metric | Performance |
-|:--|--:|
-| Dice | **0.472 ± 0.158** |
-| Generalized Dice | 0.517 ± 0.141 |
-| Sensitivity | 0.498 ± 0.191 |
-| Specificity | 0.752 ± 0.133 |
-| Precision | 0.563 ± 0.245 |
-| ASSD (mm) | 11.7 ± 3.58 |
+On the independent patient-level internal test set, GeoMo-Net achieved a Dice score of **0.681** for 3D infarct reconstruction. Additional quantitative results, external validation, and ablation studies are reported in the paper.
 
 <p align="center">
   <img src="source/fig_bulleye.svg" alt="3D myocardial infarct reconstruction and AHA bull's-eye visualization" width="100%">
@@ -225,7 +169,7 @@ GeoMo-Net-predicted scars reproduce scar-induced changes in transmembrane potent
 
 The clinical MRI data and corresponding annotations used in this study are not included in this repository. Users must prepare their own data according to the input specifications provided in each module.
 
-The 4D biventricular mesh reconstruction uses the external BIV-ME pipeline (Dillon et al., 2025), which is not reimplemented in this repository.
+The 4D biventricular mesh reconstruction uses the external [BIV-ME pipeline](https://github.com/UOA-Heart-Mechanics-Research/biv-me) (Dillon et al., 2025), which is not reimplemented in this repository. See the [associated FIMH 2025 paper](<https://doi.org/10.1007/978-3-031-94562-5_34>).
 
 ## Citation
 
@@ -246,4 +190,4 @@ If you use GeoMo-Net in your research, please cite the paper:
 
 The 4D biventricular mesh reconstruction relies on BIV-ME:
 
-> Dillon, J. R., Mauger, C., Zhao, D., Deng, Y., Petersen, S. E., McCulloch, A. D., Young, A. A., & Nash, M. P. (2025). An open-source end-to-end pipeline for generating 3D+t biventricular meshes from cardiac magnetic resonance imaging. *Functional Imaging and Modeling of the Heart*, 372–383.
+> Dillon, J. R., Mauger, C., Zhao, D., Deng, Y., Petersen, S. E., McCulloch, A. D., Young, A. A., & Nash, M. P. (2025). [An open-source end-to-end pipeline for generating 3D+t biventricular meshes from cardiac magnetic resonance imaging](<https://doi.org/10.1007/978-3-031-94562-5_34>). *Functional Imaging and Modeling of the Heart*, 372–383.
