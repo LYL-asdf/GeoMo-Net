@@ -1,0 +1,6 @@
+matplotlib
+nibabel
+numpy
+pyvista
+scipy
+scikit-image

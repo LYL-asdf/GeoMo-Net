@@ -1,0 +1,5 @@
+[paths]
+cine_data_root = data/cine
+reference_root = data/reference
+output_root = outputs
+demo_root = demo
