@@ -70,10 +70,6 @@ GeoMo-Net/
 │   └── README.md
 │
 ├── source/
-│   ├── fig_framework_Video_3840px.gif
-│   ├── fig_bulleye.svg
-│   ├── fig_Vm_ECG.svg
-│   └── fig_Vm_ECG_overlay.gif
 │
 └── README.md
 ```
