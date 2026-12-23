@@ -190,10 +190,13 @@ Thank you for your interest in GeoMo-Net!
 We appreciate your attention to our work and hope that this repository will be useful to you. If you use any part of this repository in your research, please cite:
 
 ```bibtex
-@article{preprint/arXiv/lyu2026,
+@article{journal/MedIA/lyu2026,
   title={Personalized {3D} Myocardial Infarct Geometry Reconstruction from Cine {MRI} for Cardiac Digital Twins},
-  author={Lyu, Yilin and Chan, Mark Y. Y. and Sia, Ching-Hui and Li, Lei},
-  journal={arXiv preprint arXiv:2606.01808},
-  year={2026}
+  author={Lyu, Yilin and Yuan, Xiaohan and Wang, Mengxiao and Chan, Mark Y. Y. and Sia, Ching-Hui and Li, Lei},
+  journal={Medical Image Analysis},
+  pages={104433},
+  year={2026},
+  publisher={Elsevier},
+  doi={10.1016/j.media.2026.104433}
 }
 ```
